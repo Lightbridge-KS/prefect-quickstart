@@ -1,0 +1,34 @@
+### Health Check
+GET http://localhost:8000/
+
+###
+
+### Process Customers (GET - simple)
+GET http://localhost:8000/process-customers?count=5
+
+###
+
+### Process Customers (POST - synchronous)
+POST http://localhost:8000/process-customers
+Content-Type: application/json
+
+{
+    "count": 3
+}
+
+###
+
+### Process Customers (POST - async/background)
+POST http://localhost:8000/process-customers/async
+Content-Type: application/json
+
+{
+    "count": 5
+}
+
+###
+
+### Check Job Status (replace <job_id> with actual ID from async response)
+GET http://localhost:8000/jobs/<job_id>
+
+###
